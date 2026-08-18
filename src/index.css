@@ -1,0 +1,208 @@
+/*
+ * Book Catalog Shell — global UI token system
+ *
+ * Tokens (CSS variables) defined on :root:
+ *   --shell-bg
+ *   --shell-surface
+ *   --shell-surface-hover
+ *   --shell-bg-elevated
+ *   --shell-border
+ *   --shell-fg
+ *   --shell-fg-subtle
+ *   --shell-accent-bg
+ *   --shell-accent-fg
+ *   --shell-max-width
+ *
+ * Stock status classes (applied to span/badge elements):
+ *   .stock-out  — red, "Out of stock"
+ *   .stock-low   — amber, "Low stock"
+ *   .stock-ok    — blue, "In stock"
+ *   .stock-good  — green, "Well stocked"
+ */
+
+:root {
+  /* === Shell token system === */
+  --shell-bg: #f4f4f5;
+  --shell-surface: #ffffff;
+  --shell-surface-hover: #fafafa;
+  --shell-bg-elevated: #f0f0f1;
+  --shell-border: #e4e4e7;
+  --shell-fg: #18181b;
+  --shell-fg-subtle: #71717a;
+  --shell-accent-bg: #2563eb;
+  --shell-accent-fg: #ffffff;
+  --shell-max-width: 1200px;
+
+  /* Stock status colors */
+  --stock-good: #16a34a;
+  --stock-ok: #2563eb;
+  --stock-low: #d97706;
+  --stock-out: #dc2626;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--shell-bg);
+  color: var(--shell-fg);
+}
+
+/* Focus styles for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--shell-accent-bg);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Button reset */
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Input reset */
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Link reset */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Shell token usage examples (for reference) ── */
+
+.shell-container {
+  max-width: var(--shell-max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.shell-surface {
+  background: var(--shell-surface);
+  border: 1px solid var(--shell-border);
+  border-radius: 8px;
+}
+
+.shell-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--shell-accent-fg);
+  background: var(--shell-accent-bg);
+  color: var(--shell-accent-fg);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.shell-btn:hover {
+  opacity: 0.9;
+}
+
+.shell-btn-ghost {
+  background: transparent;
+  color: var(--shell-fg-subtle);
+  border: 1px solid var(--shell-border);
+}
+
+.shell-btn-ghost:hover {
+  background: var(--shell-surface-hover);
+  color: var(--shell-fg);
+}
+
+.shell-input {
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--shell-border);
+  background: var(--shell-surface);
+  color: var(--shell-fg);
+  font-size: 0.875rem;
+  outline: none;
+  width: 100%;
+}
+
+.shell-input:focus {
+  border-color: var(--shell-accent-bg);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.shell-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--shell-fg-subtle);
+  margin-bottom: 4px;
+}
+
+.shell-helper {
+  font-size: 0.75rem;
+  color: var(--shell-fg-subtle);
+}
+
+.shell-error {
+  font-size: 0.75rem;
+  color: var(--stock-out);
+}
+
+/* Stock status badges */
+.stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.stock-out {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--stock-out);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.stock-low {
+  background: rgba(217, 119, 6, 0.1);
+  color: var(--stock-low);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+.stock-ok {
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--stock-ok);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.stock-good {
+  background: rgba(22, 163, 74, 0.1);
+  color: var(--stock-good);
+  border: 1px solid rgba(22, 163, 74, 0.2);
+}
